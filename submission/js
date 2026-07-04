@@ -1,0 +1,227 @@
+// ============================================================
+// LONGRISH DRC BUKAVU - JavaScript Interactivity
+// CAT 2 Practical Assessment - All 5 Required Features
+// ============================================================
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    // ============================================================
+    // FEATURE 1: LOOP-RENDERED DYNAMIC CONTENT
+    // Products stored in an array of objects
+    // Rendered using forEach()
+    // ============================================================
+
+    const products = [
+        { name: "SOD Cream", price: "$15", description: "Protects against irritations, infections, and redness. Anti-inflammatory. Makes skin smooth and radiant." },
+        { name: "Brightening Hand Cream", price: "$12", description: "Cleans spots, hydrates hands. Soft & smooth finish. Anti-spot pack." },
+        { name: "Snake Oil", price: "$12", description: "Relieves joint and muscle pain. Penetrates deep to soothe discomfort." },
+        { name: "Bamboo Charcoal Soap", price: "$10", description: "Natural essence. Deeply cleanses, removes impurities, leaves skin fresh." },
+        { name: "White Tea Toothpaste", price: "$10 / 3 for $25", description: "Treats cavities, whitens teeth, stops bleeding gums, eliminates bad breath." },
+        { name: "Baby Powder", price: "$25", description: "Enriched with corn germ oil and shea butter. Gently nourishes baby's skin." },
+        { name: "Bath Oil", price: "$20", description: "Made with olive oil and rosemary. Cleanses and soothes skin with pleasant fragrance." },
+        { name: "Slimming Tea", price: "$45", description: "Detoxifying agent. Burns fat. Contains green tea. Ideal for weight loss." },
+        { name: "Shampooing Éclat", price: "$30", description: "Treats scalp plaques, promotes hair growth. Protects with natural nutrients." },
+        { name: "Vitamin Drink", price: "$15", description: "Based on cordyceps militaris and black ginger. Gives energy with extraordinary taste." }
+    ];
+
+    function renderProducts() {
+        const container = document.getElementById('product-list');
+        if (!container) return;
+
+        container.innerHTML = '';
+
+        products.forEach(function(product) {
+            const item = document.createElement('div');
+            item.className = 'dynamic-item';
+
+            const name = document.createElement('h4');
+            name.textContent = product.name;
+
+            const desc = document.createElement('p');
+            desc.textContent = product.description;
+
+            const price = document.createElement('p');
+            price.textContent = '💰 ' + product.price;
+            price.style.color = '#00a6e8';
+            price.style.fontWeight = 'bold';
+
+            item.appendChild(name);
+            item.appendChild(desc);
+            item.appendChild(price);
+            container.appendChild(item);
+        });
+    }
+
+    renderProducts();
+
+
+    // ============================================================
+    // FEATURE 2: DYNAMIC ADD & REMOVE ITEMS (Wishlist)
+    // Uses createElement(), appendChild(), and remove buttons
+    // ============================================================
+
+    // FEATURE 4: Load wishlist from localStorage
+    let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+    const wishlistInput = document.getElementById('wishlist-input');
+    const addBtn = document.getElementById('wishlist-add-btn');
+    const wishlistContainer = document.getElementById('wishlist-items');
+    const emptyMessage = document.getElementById('wishlist-empty');
+
+    function renderWishlist() {
+        if (!wishlistContainer) return;
+
+        wishlistContainer.innerHTML = '';
+
+        if (wishlist.length === 0) {
+            if (emptyMessage) emptyMessage.style.display = 'block';
+            return;
+        }
+
+        if (emptyMessage) emptyMessage.style.display = 'none';
+
+        wishlist.forEach(function(item, index) {
+            const li = document.createElement('li');
+
+            const span = document.createElement('span');
+            span.textContent = item;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.textContent = 'Remove';
+            removeBtn.className = 'remove-btn';
+
+            removeBtn.addEventListener('click', function() {
+                wishlist.splice(index, 1);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                renderWishlist();
+            });
+
+            li.appendChild(span);
+            li.appendChild(removeBtn);
+            wishlistContainer.appendChild(li);
+        });
+    }
+
+    function addWishlistItem() {
+        const value = wishlistInput.value.trim();
+
+        if (value === '') {
+            alert('Please enter a product name!');
+            return;
+        }
+
+        wishlist.push(value);
+        localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        wishlistInput.value = '';
+        renderWishlist();
+    }
+
+    if (addBtn) {
+        addBtn.addEventListener('click', addWishlistItem);
+    }
+
+    if (wishlistInput) {
+        wishlistInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                addWishlistItem();
+            }
+        });
+    }
+
+    renderWishlist();
+
+
+    // ============================================================
+    // FEATURE 3: FORM HANDLING WITH VALIDATION FEEDBACK
+    // Uses event.preventDefault(), .value, and textContent
+    // ============================================================
+
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('contact-name');
+            const email = document.getElementById('contact-email');
+            const message = document.getElementById('contact-message');
+
+            const nameValue = name.value.trim();
+            const emailValue = email.value.trim();
+            const messageValue = message.value.trim();
+
+            let errors = [];
+
+            if (nameValue === '') {
+                errors.push('Name is required.');
+                name.style.borderColor = '#ff4466';
+            } else {
+                name.style.borderColor = 'rgba(123, 195, 232, 0.2)';
+            }
+
+            if (emailValue === '') {
+                errors.push('Email is required.');
+                email.style.borderColor = '#ff4466';
+            } else if (!emailValue.includes('@') || !emailValue.includes('.')) {
+                errors.push('Please enter a valid email address.');
+                email.style.borderColor = '#ff4466';
+            } else {
+                email.style.borderColor = 'rgba(123, 195, 232, 0.2)';
+            }
+
+            if (messageValue === '') {
+                errors.push('Message is required.');
+                message.style.borderColor = '#ff4466';
+            } else {
+                message.style.borderColor = 'rgba(123, 195, 232, 0.2)';
+            }
+
+            if (errors.length > 0) {
+                formFeedback.className = 'form-feedback error';
+                formFeedback.textContent = '❌ ' + errors.join(' ');
+            } else {
+                formFeedback.className = 'form-feedback success';
+                formFeedback.textContent = '✅ Thank you, ' + nameValue + '! Your message has been sent successfully. We\'ll get back to you soon.';
+                contactForm.reset();
+            }
+        });
+    }
+
+
+    // ============================================================
+    // FEATURE 4: PERSISTENT STATE WITH localStorage
+    // Already implemented in the wishlist feature above
+    // Wishlist is saved to and loaded from localStorage
+    // ============================================================
+
+
+    // ============================================================
+    // FEATURE 5: CLICK-TO-REVEAL ON BANNER
+    // Clicking the banner toggles a class using classList.toggle()
+    // ============================================================
+
+    const bannerImage = document.getElementById('banner-image');
+    const bannerCaption = document.getElementById('banner-caption');
+
+    if (bannerImage && bannerCaption) {
+        bannerImage.addEventListener('click', function() {
+            bannerCaption.classList.toggle('visible');
+            this.classList.toggle('clicked');
+        });
+
+        bannerCaption.addEventListener('click', function(event) {
+            event.stopPropagation();
+            this.classList.remove('visible');
+            bannerImage.classList.remove('clicked');
+        });
+    }
+
+    console.log('✅ LONGRISH DRC BUKAVU - All features loaded successfully!');
+    console.log('📋 Features implemented:');
+    console.log('  1. Loop-rendered dynamic content (products list)');
+    console.log('  2. Dynamic add & remove items (wishlist)');
+    console.log('  3. Form handling with validation feedback');
+    console.log('  4. Persistent state with localStorage (wishlist)');
+    console.log('  5. Click-to-reveal on banner');
+});

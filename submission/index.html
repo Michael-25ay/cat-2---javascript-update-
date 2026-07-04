@@ -8,29 +8,43 @@
 </head>
 <body>
 
+    <!-- ==================== HEADER ==================== -->
     <header>
-        <h1>LONGRISH DRC BUKAVU </h1>
-        <p>Empowering youth physically, self confidence, morally, mentally, and financially trhough our different products and services</p>
+        <h1>LONGRISH DRC BUKAVU</h1>
+        <p>Empowering youth physically, self confidence, morally, mentally, and financially through our different products and services</p>
     </header>
 
+    <!-- ==================== NAVIGATION ==================== -->
     <nav>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#products">Products</a></li>
+            <li><a href="#dynamic-products">Shop All</a></li>
+            <li><a href="#wishlist-section">Wishlist</a></li>
             <li><a href="#trainings">Trainings</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact-section">Contact</a></li>
         </ul>
     </nav>
 
+    <!-- ==================== MAIN CONTENT ==================== -->
     <main>
+
+        <!-- ========== HERO / BANNER SECTION (Feature 5: Click-to-reveal) ========== -->
         <section id="home" class="hero">
-            <img src="submission/images/banner/WhatsApp Image 2026-06-04 at 14.38.12 (1).jpeg"  alt="SCAE & LONG products"> 
+            <div class="banner-container">
+                <img src="submission/images/banner/WhatsApp%20Image%202026-06-04%20at%2014.38.12%20(1).jpeg" alt="LONGRISH DRC BUKAVU products" id="banner-image">
+                <div id="banner-caption" class="hidden">
+                    <h2>LONGRISH DRC BUKAVU</h2>
+                    <p>Empowering youth through quality products and personal development</p>
+                </div>
+            </div>
+            <p class="banner-hint">👆 Click the image above to reveal our mission</p>
             <h2>Welcome to LONGRISH DRC BUKAVU</h2>
-            <p>My name is  ISACK NDAGANO 
-                your trusted partner for Longrich products and youth development.</p>
+            <p>My name is ISACK NDAGANO — your trusted partner for Longrich products and youth development.</p>
         </section>
 
+        <!-- ========== ORIGINAL PRODUCTS SECTION ========== -->
         <section id="products" class="products">
             <h2>Our Longrich Products</h2>
             <div class="product-grid">
@@ -43,7 +57,7 @@
                     <span class="price">$15</span>
                 </div>
 
-                <!-- Brightening Hand Cream + Snake Oil  -->
+                <!-- Brightening Hand Cream + Snake Oil -->
                 <div class="product-card">
                     <img src="submission/images/banner/thhjb.jpeg" alt="Brightening Hand Cream and Snake Oil">
                     <h3>Brightening Hand Cream + Snake Oil</h3>
@@ -51,7 +65,7 @@
                     <span class="price">$12</span>
                 </div>
 
-                <!-- Bamboo Charcoal Soap + Hand Cream  -->
+                <!-- Bamboo Charcoal Soap + Hand Cream -->
                 <div class="product-card">
                     <img src="submission/images/banner/fdfhy.jpeg" alt="Bamboo Charcoal Soap and Hand Cream">
                     <h3>Bamboo Charcoal Soap + Hand Cream</h3>
@@ -59,7 +73,7 @@
                     <span class="price">$10</span>
                 </div>
 
-                <!-- White Tea Toothpaste  -->
+                <!-- White Tea Toothpaste -->
                 <div class="product-card">
                     <img src="submission/images/banner/WhatsApp%20Image%202026-06-03%20at%2019.03.08.jpeg" alt="White Tea Toothpaste">
                     <h3>White Tea Multi-Effect Toothpaste</h3>
@@ -67,7 +81,7 @@
                     <span class="price">$10 / 3 for $25</span>
                 </div>
 
-                <!-- Baby Powder  -->
+                <!-- Baby Powder -->
                 <div class="product-card">
                     <img src="submission/images/banner/sfdf.jpeg" alt="Baby Powder">
                     <h3>Baby Powder</h3>
@@ -75,7 +89,7 @@
                     <span class="price">$25</span>
                 </div>
 
-                <!-- Bath Oil  -->
+                <!-- Bath Oil -->
                 <div class="product-card">
                     <img src="submission/images/banner/WhatsApp%20Image%202026-06-03%20at%2019.03.09.jpeg" alt="Bath Oil">
                     <h3>Bath Oil</h3>
@@ -83,7 +97,7 @@
                     <span class="price">$20</span>
                 </div>
 
-                <!-- Slimming Tea  -->
+                <!-- Slimming Tea -->
                 <div class="product-card">
                     <img src="submission/images/banner/WhatsApp%20Image%202026-06-03%20at%2019.03.091.jpeg" alt="Slimming Tea">
                     <h3>Slimming Tea</h3>
@@ -91,7 +105,7 @@
                     <span class="price">$45</span>
                 </div>
 
-                <!-- Shampoo  -->
+                <!-- Shampoo -->
                 <div class="product-card">
                     <img src="submission/images/banner/WhatsApp%20Image%202026-06-03%20at%2019.03.10.jpeg" alt="Shampooing Éclat">
                     <h3>Shampooing Éclat</h3>
@@ -99,7 +113,7 @@
                     <span class="price">$30</span>
                 </div>
 
-                <!-- Vitamin Drink  -->
+                <!-- Vitamin Drink -->
                 <div class="product-card">
                     <img src="submission/images/banner/WhatsApp%20Image%202026-06-03%20at%2019.03.11.jpeg" alt="Vitamin Drink">
                     <h3>Longrich Vitamin Drink</h3>
@@ -110,33 +124,81 @@
             </div>
         </section>
 
+        <!-- ========== FEATURE 1: LOOP-RENDERED DYNAMIC CONTENT ========== -->
+        <section id="dynamic-products" class="dynamic-products">
+            <h2>🛍️ Shop All Products</h2>
+            <p class="section-subtitle">Our complete product catalog — dynamically loaded</p>
+            <div id="product-list" class="product-list"></div>
+        </section>
+
+        <!-- ========== FEATURE 2: WISHLIST (ADD/REMOVE ITEMS) ========== -->
+        <section id="wishlist-section" class="wishlist-section">
+            <h2>❤️ Your Wishlist</h2>
+            <p class="section-subtitle">Save your favorite products to your wishlist</p>
+            <div class="wishlist-controls">
+                <input type="text" id="wishlist-input" placeholder="Enter a product name...">
+                <button id="wishlist-add-btn">Add to Wishlist</button>
+            </div>
+            <ul id="wishlist-items" class="wishlist-items"></ul>
+            <p id="wishlist-empty" class="empty-message">Your wishlist is empty. Start adding your favorite products!</p>
+        </section>
+
+        <!-- ========== TRAININGS SECTION ========== -->
         <section id="trainings" class="trainings">
             <h2>Our Trainings & Services</h2>
             <div class="training-list">
-                <div class="training-item"> Network Marketing (MLM) Training</div>
-                <div class="training-item"> Personal Development Training</div>
-                <div class="training-item"> Organization Presentation & Support</div>
+                <div class="training-item">📈 Network Marketing (MLM) Training</div>
+                <div class="training-item">🌱 Personal Development Training</div>
+                <div class="training-item">🏢 Organization Presentation & Support</div>
             </div>
         </section>
 
+        <!-- ========== ABOUT SECTION ========== -->
         <section id="about" class="about">
             <h2>About Us</h2>
-            <p><em>We give personal training in marketing network, personalised personal development and organization presentation for your personal improvemnt wether you want to have more knowledge in marketing or just your personal development we will be happy to help you as we are already doing for many people now.
-                we also sell your favorite Longrich skincare products all around Bukavu.</em></p>
+            <p>We give personal training in marketing network, personalised personal development and organization presentation for your personal improvement whether you want to have more knowledge in marketing or just your personal development we will be happy to help you as we are already doing for many people now. We also sell your favorite Longrich skincare products all around Bukavu.</p>
         </section>
 
+        <!-- ========== FEATURE 3: CONTACT FORM WITH VALIDATION ========== -->
+        <section id="contact-section" class="contact-section">
+            <h2>📩 Contact Us</h2>
+            <p class="section-subtitle">We'd love to hear from you! Send us a message.</p>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="contact-name">Your Name</label>
+                    <input type="text" id="contact-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Your Email</label>
+                    <input type="email" id="contact-email" placeholder="Enter your email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Your Message</label>
+                    <textarea id="contact-message" placeholder="Write your message here..." rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+            <div id="form-feedback" class="form-feedback"></div>
+        </section>
+
+        <!-- ========== ORIGINAL CONTACT SECTION (kept for reference) ========== -->
         <section id="contact" class="contact">
             <h2>Contact Us</h2>
-            <p> Facebook: <a href="#">SCAE & LONG Official</a></p>
-            <p> WhatsApp: <a href="#">+243 977 116 341</a></p>
-            <p> Email: <a href="mailto:contact@scaelong.com">contact@scaelong.com</a></p>
+            <p>Facebook: <a href="#">SCAE & LONG Official</a></p>
+            <p>WhatsApp: <a href="#">+243 977 116 341</a></p>
+            <p>Email: <a href="mailto:contact@scaelong.com">contact@scaelong.com</a></p>
         </section>
+
     </main>
 
+    <!-- ==================== FOOTER ==================== -->
     <footer>
         <p>&copy; 2026 LONGRISH BKV - All rights reserved.</p>
         <p>Follow us: Facebook | WhatsApp | Email</p>
     </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script src="js/script.js"></script>
 
 </body>
 </html>
